@@ -1,0 +1,20 @@
+# Ignorer databasefilen (kun lokalt, behold i Render)
+#data/database.db
+
+# Python cache og miljøfiler
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db-journal
+*.sqlite3
+
+# Virtuelt miljø (hvis du bruker dette lokalt)
+.venv/
+venv/
+
+# Mac/OSX-filer
+.DS_Store
+
+# VSCode-mappe (hvis du bruker VSCode)
+.vscode/

@@ -1,0 +1,133 @@
+
+/* ---------- Grunnleggende ----------- */
+body {
+    font-family: 'OpenDyslexic', sans-serif;
+    background-color: #fdfdfd;
+    color: #333;
+    padding: 2rem;
+    margin: 0;
+}
+
+/* ---------- Kort med skygge (kort = seksjoner) ----------- */
+.card, .form-section, .entry-row {
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Knapper ----------- */
+button, .btn-round {
+    background-color: #4CAF50; /* Grønn */
+    color: white;
+    font-size: 1.1rem;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+button:hover, .btn-round:hover {
+    background-color: #45a049;
+    transform: scale(1.02);
+}
+
+/* ---------- Slett-knapp ---------- */
+.btn-delete {
+    background-color: #e74c3c;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+}
+
+/* ---------- Inndatafelt ---------- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="datetime-local"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.7rem;
+    margin: 0.5rem 0 1rem;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border 0.2s ease-in-out;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* ---------- Tabeller og rader ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    text-align: center;
+    padding: 0.75rem;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+/* ---------- Flash-meldinger ---------- */
+.flash {
+    list-style: none;
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 10px;
+    background-color: #ffefc1;
+    color: #7a5f00;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ---------- Login/Register Box ---------- */
+.login-box {
+    max-width: 400px;
+    margin: 3rem auto;
+    padding: 2rem;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* ---------- Ikoner inne i knapper ---------- */
+button i, .btn-round i {
+    font-size: 1.2rem;
+}
+
+/* ---------- Responsive ----------- */
+@media (max-width: 768px) {
+    .btn-round {
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+    }
+
+    input, select {
+        font-size: 1rem;
+    }
+
+    th, td {
+        font-size: 0.9rem;
+    }
+}

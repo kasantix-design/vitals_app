@@ -1,0 +1,11 @@
+Flask
+gunicorn
+Flask-WTF
+Flask-SQLAlchemy
+Flask-Login
+Flask-Mail
+Flask-Migrate
+matplotlib
+email-validator
+psycopg2-binary
+
