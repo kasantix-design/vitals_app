@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Dine bivirkninger</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>📋 Dine bivirkninger</h2>
+
+    <a href="{{ url_for('side_effects.add_side_effect') }}" class="btn btn-primary mb-3">➕ Legg til bivirkning</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Dato</th>
+                <th>Bivirkning</th>
+                <th>Alvorlighet</th>
+                <th>Medisin</th>
+                <th>Merknad</th>
+                <th>Handling</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for effect in effects %}
+                <tr>
+                    <td>{{ effect.date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ effect.effect_name }}</td>
+                    <td>{{ effect.severity }}</td>
+                    <td>{{ effect.medication.name if effect.medication else '-' }}</td>
+                    <td>{{ effect.note or '-' }}</td>
+                    <td>
+                        <a href="{{ url_for('side_effects.edit_side_effect', effect_id=effect.id) }}"
+                           class="btn btn-sm btn-warning">✏️ Rediger</a>
+                        <form action="{{ url_for('side_effects.delete_side_effect', effect_id=effect.id) }}"
+                              method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Er du sikker på at du vil slette denne bivirkningen?')">
+                                🗑️ Slett
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">Ingen registrerte bivirkninger</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="mb-3">
+    <a href="{{ url_for('overview.index') }}" class="btn btn-secondary">🏠 Hjem</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Vitale tegn - Liste</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h2 class="mb-4">📋 Registrerte vitale tegn</h2>
+
+    {% if vitals %}
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Dato</th>
+                    <th>Systolisk</th>
+                    <th>Diastolisk</th>
+                    <th>Puls</th>
+                    <th>MAP</th>
+                    <th>Periode</th>
+                    <th>Fase</th>
+                    <th>Notat</th>
+                    <th>Handlinger</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vitals %}
+                <tr>
+                    <td>{{ v.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ v.systolic }}</td>
+                    <td>{{ v.diastolic }}</td>
+                    <td>{{ v.puls }}</td>
+                    <td>{{ v.map_val }}</td>
+                    <td>{{ v.period }}</td>
+                    <td>{{ v.medication_phase }}</td>
+                    <td>{{ v.note or "-" }}</td>
+                    <td>
+                        <!-- Rediger-knapp -->
+                        <a href="{{ url_for('vitals.edit_vitals', vital_id=v.id) }}" class="btn btn-sm btn-warning">✏️ Rediger</a>
+
+                        <!-- Slett-knapp -->
+                        <form action="{{ url_for('vitals.delete_vitals', vital_id=v.id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Er du sikker på at du vil slette denne registreringen?')">🗑️ Slett</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Ingen vitale tegn registrert ennå.</p>
+    {% endif %}
+
+    <a href="{{ url_for('vitals.add_vitals') }}" class="btn btn-primary mt-3">➕ Legg til nye vitale tegn</a>
+    <a href="{{ url_for('overview.index') }}" class="btn btn-secondary mt-3">🏠 Hjem</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

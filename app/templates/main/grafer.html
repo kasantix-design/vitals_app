@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Grafer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>📊 Blodtrykk over tid</h2>
+        <canvas id="bpChart" width="400" height="200"></canvas>
+
+        <a href="{{ url_for('overview.dashboard') }}" class="btn btn-secondary mt-4">⬅ Tilbake til oversikt</a>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('bpChart').getContext('2d');
+        const bpChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ timestamps | safe }},
+                datasets: [
+                    {
+                        label: 'Systolisk',
+                        data: {{ systolic | safe }},
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Diastolisk',
+                        data: {{ diastolic | safe }},
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+    </script>
+<div class="mt-4 text-center">
+    <h4>🧭 Naviger til lister</h4>
+       <a href="{{ url_for('vitals.list_vitals') }}" class="btn btn-outline-primary m-2">
+       🩺  Vitale tegn
+    </a>
+
+    <a href="{{ url_for('medications.list_medications') }}" class="btn btn-outline-primary m-2">
+        💊 Medisiner
+    </a>
+
+    <a href="{{ url_for('side_effects.list_side_effects') }}" class="btn btn-outline-warning m-2">
+        ⚠️ Bivirkninger
+    </a>
+
+    <a href="{{ url_for('symptoms.list_symptoms') }}" class="btn btn-outline-danger m-2">
+        🤒 Symptomer
+    </a>
+</div>
+</body>
+</html>
+

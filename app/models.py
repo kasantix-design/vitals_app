@@ -49,17 +49,22 @@ class Medication(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     dose = db.Column(db.String(50))
-    form = db.Column(db.String(50))  # tablett, spray osv.
-    amount = db.Column(db.String(50))  # f.eks. 2 stk
-    time_of_day = db.Column(db.String(20))  # morgen, kveld, osv.
+    dosage_form = db.Column(db.String(100))  # tablett, spray osv.
+    amount = db.Column(db.String(50))        # f.eks. 2 stk
+    time_of_day = db.Column(db.String(20))   # morgen, kveld, osv.
     start_date = db.Column(db.DateTime)
-    end_date = db.Column(db.DateTime)  # Valgfritt, brukes ved avslutning
+    end_date = db.Column(db.DateTime)        # Valgfritt
 
     bruker_id = db.Column(db.Integer, db.ForeignKey("brukere.id"), nullable=False)
 
     # Relasjoner
     symptomer = db.relationship("SymptomEntry", backref="medisin", lazy=True)
-    bivirkninger = db.relationship("SideEffect", backref="medisin", lazy=True)
+    bivirkninger = db.relationship(
+        "SideEffect",
+        backref="medisin",
+        lazy=True,
+        foreign_keys='SideEffect.medication_id'  # 🔧 Spesifiser hvilken FK som brukes
+    )
 
 
 # ------------------------
@@ -74,7 +79,7 @@ class SymptomEntry(db.Model):
     intensity = db.Column(db.Integer)  # 0–10
     note = db.Column(db.Text)
 
-    medisin_id = db.Column(db.Integer, db.ForeignKey("medisiner.id"))  # Knytter til medisin
+    medisin_id = db.Column(db.Integer, db.ForeignKey("medisiner.id"))
     bruker_id = db.Column(db.Integer, db.ForeignKey("brukere.id"), nullable=False)
 
 
@@ -90,6 +95,6 @@ class SideEffect(db.Model):
     severity = db.Column(db.Integer)  # 0–5
     note = db.Column(db.Text)
 
-    medisin_id = db.Column(db.Integer, db.ForeignKey("medisiner.id"))
-    bruker_id = db.Column(db.Integer, db.ForeignKey("brukere.id"), nullable=False)
+    medication_id = db.Column(db.Integer, db.ForeignKey("medisiner.id"), nullable=True)
 
+    bruker_id = db.Column(db.Integer, db.ForeignKey("brukere.id"), nullable=False)

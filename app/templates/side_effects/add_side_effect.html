@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrer bivirkning</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5" style="max-width: 600px;">
+    <h2>➕ Registrer bivirkning</h2>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <!-- Tidspunkt -->
+        <div class="mb-3">
+            {{ form.timestamp.label(class="form-label") }}
+            {{ form.timestamp(class="form-control") }}
+        </div>
+
+        <!-- Bivirkning -->
+        <div class="mb-3">
+            {{ form.effect_name.label(class="form-label") }}
+            {{ form.effect_name(class="form-control") }}
+        </div>
+
+        <!-- Alvorlighet -->
+        <div class="mb-3">
+            {{ form.severity.label(class="form-label") }}
+            {{ form.severity(class="form-control") }}
+            <div class="form-text">
+                0 = ingen bivirkning · 5 = svært alvorlig
+            </div>
+        </div>
+
+        <!-- Medisinvalg -->
+        <div class="mb-3">
+            {{ form.medication_id.label(class="form-label") }}
+            {{ form.medication_id(class="form-select") }}
+            <div class="form-text">
+                Velg hvilken medisin bivirkningen er knyttet til.
+            </div>
+        </div>
+
+        <!-- Notat -->
+        <div class="mb-3">
+            {{ form.note.label(class="form-label") }}
+            {{ form.note(class="form-control", rows=3) }}
+        </div>
+
+        <!-- Knapper -->
+        <div class="mt-4">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('side_effects.list_side_effects') }}" class="btn btn-secondary">
+                Avbryt
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="mb-3">
+    <a href="{{ url_for('overview.index') }}" class="btn btn-secondary">🏠 Hjem</a>
+</div>
+
+</body>
+</html>
